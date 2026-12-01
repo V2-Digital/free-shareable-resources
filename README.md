@@ -10,7 +10,3 @@ Free code resources from V2 AI, an AI-native enterprise consultancy. Each resour
 ## Contributions
 
 This repository is published for reuse. V2 AI does not accept pull requests, issues, or other contributions from the public.
-
-## Licence
-
-Released under the [MIT License](LICENSE).
