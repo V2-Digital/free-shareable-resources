@@ -45,10 +45,10 @@ The rules that make it trustworthy:
 ## Try it
 
 1. Open this folder in Claude Code.
-2. Ask a question, for example "What is the current P1 recall on triage and what is the target?" The agent should answer from `02_context` with citations.
-3. Ask something the notes do not cover, for example "What is the Phase 2 budget?" It should say the notes do not cover it and suggest adding a source.
-4. Say "process the inbox". Two files are waiting: a steering committee transcript and an email about the privacy impact assessment. Watch the agent convert them, move them to `03_processed`, update the notes and the index, and report what changed and what conflicts.
-5. Tell it something without a source, for example "Ruth told me agents want the reason shown above the priority." It should record that under `Unconfirmed input` in the relevant note.
+2. Ask a question, the agent should answer from `02_context` with citations. For example: `"What is the current P1 recall on triage and what is the target?"` or `"What is our next milestone?"` or `"What are our constraints for model selection"`
+4. Ask something the notes do not cover, for example `"What is the Phase 2 budget?"` It should say the notes do not cover it and suggest adding a source.
+5. Say "process the inbox". Two files are waiting: a steering committee transcript and an email about the privacy impact assessment. Watch the agent convert them, move them to `03_processed`, update the notes and the index, and report what changed and what conflicts.
+6. Tell it something without a source, for example "Ruth told me agents want the reason shown above the priority." It should record that under `Unconfirmed input` in the relevant note.
 
 To reset after trying it: `git checkout -- . && git clean -fd`.
 
