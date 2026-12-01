@@ -9,7 +9,7 @@ Use when the user asks to process the inbox, ingest new files, or update the pro
 
 ## Folder layout
 
-The project root is the folder containing README.md, CLAUDE.md, AGENTS.md and 02_context/00 Index.md. It is also the Obsidian vault root, so wikilinks resolve across all folders. Work in place.
+The project root is the folder containing README.md, CLAUDE.md and 02_context/00 Index.md. It is also the Obsidian vault root, so wikilinks resolve across all folders. Work in place.
 
 - 01_inbox: new files dropped by the user. Empty only when every source file has been processed successfully. Ignore operating-system metadata such as .DS_Store.
 - 02_context: curated markdown notes. Only relevant extracted information lives here, never full documents.
@@ -32,7 +32,7 @@ Keep it simple. Do not add folders, databases or tooling beyond this unless aske
 4. Update 02_context:
    - Add new facts to the existing note they belong in. Create a new note only for a genuinely new topic or process.
    - Do not duplicate content across notes. Link between notes with `[[wikilinks]]`.
-   - Keep the standing notes current: Current state, Engagement and scope, Decisions and open items, People, Systems and data flow, the use case notes, Evaluation and guardrails, Privacy and risk, Pain points and opportunities, Meeting log, Glossary.
+   - Keep the standing notes current: Current state, Engagement and scope, Decisions and open items, People and the topic notes (for example Fault triage).
    - Update Current state last, so it reflects everything processed in this run, and change its "as at" date.
    - When new information contradicts an existing note, update the note and mention the change in your summary. Do not silently overwrite. Where two sources disagree, record both and list it in Decisions and open items.
    - Check each "Unconfirmed input" section. If a new source confirms or contradicts an item, move it into the body with a citation (or record the disagreement) and remove the bullet.

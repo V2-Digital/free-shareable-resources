@@ -1,109 +1,65 @@
 WEBVTT
 
 0001-4
-00:00:04.000 --> 00:00:15.000
-<v Marcus Oduya>Morning all. Thanks for making time. This is the first of the discovery sessions for Wayfinder, focused on the contact centre side, so fault triage.</v>
+00:00:04.000 --> 00:00:20.000
+<v Marcus Oduya>Morning all. This is the discovery session for Wayfinder triage. I'm Marcus, delivery lead at Halyard, and Arjun is our lead AI engineer.</v>
 
-0002-15
-00:00:15.000 --> 00:00:31.000
-<v Marcus Oduya>I'm Marcus, delivery lead at Halyard. Arjun is our lead AI engineer and will be building most of what we talk about today.</v>
-
-0003-31
+0002-31
 00:00:31.000 --> 00:00:44.000
-<v Daniel Reyes>Great. I'm Daniel, I run the contact centre. Ruth is one of my senior team leaders and honestly knows the case types better than anyone.</v>
+<v Daniel Reyes>I'm Daniel, I run the contact centre. Ruth is one of my senior team leaders and knows the case types better than anyone.</v>
 
-0004-44
-00:00:44.000 --> 00:01:14.000
-<v Ruth Kowalczyk>Hi everyone.</v>
+0003-100
+00:01:40.000 --> 00:02:10.000
+<v Daniel Reyes>We get about nine thousand fault and service contacts a month. Roughly sixty two percent are phone, twenty four percent web form and fourteen percent email.</v>
 
-0005-100
-00:01:40.000 --> 00:01:58.000
-<v Daniel Reyes>So to set the scene, we get about nine thousand contacts a month that are faults or service requests. Billing is separate, that's another team.</v>
+0004-250
+00:04:10.000 --> 00:04:40.000
+<v Ruth Kowalczyk>The agent creates a case in Salesforce, picks one of forty six case types and sets a priority, P1 to P4. Then for anything that needs a crew they type it all again into Maximo.</v>
 
-0006-118
-00:01:58.000 --> 00:02:28.000
-<v Daniel Reyes>Of those nine thousand, roughly sixty two percent are phone, twenty four percent come through the web form and fourteen percent are email.</v>
+0005-450
+00:07:30.000 --> 00:08:00.000
+<v Daniel Reyes>Our QA audit last quarter found eighteen percent of fault cases had the wrong case type or priority. The ones that keep me up at night are P1s set as P2.</v>
 
-0007-250
-00:04:10.000 --> 00:04:31.000
-<v Ruth Kowalczyk>When a contact comes in the agent creates a case in Salesforce, picks a case type, there are forty six of them, and then sets a priority, P1 to P4.</v>
+0006-595
+00:09:55.000 --> 00:10:25.000
+<v Ruth Kowalczyk>P1 is a burst main, no water to a critical customer, sewage overflowing into a waterway, or anything that sounds like contamination. Critical customer is hospitals, dialysis and anyone on the life support register.</v>
 
-0008-271
-00:04:31.000 --> 00:05:01.000
-<v Ruth Kowalczyk>Then for anything that needs a crew they go into Maximo and create the work order. Which means typing it all again. Address, description, the lot. It's swivel chair.</v>
-
-0009-450
-00:07:30.000 --> 00:07:52.000
-<v Daniel Reyes>And it's error prone. Our QA audit last quarter found eighteen percent of fault cases had the wrong case type or the wrong priority.</v>
-
-0010-472
-00:07:52.000 --> 00:08:22.000
-<v Daniel Reyes>Most of those don't matter much. The ones that keep me up at night are the P1s that get set as P2.</v>
-
-0011-595
-00:09:55.000 --> 00:10:20.000
-<v Ruth Kowalczyk>P1 is a burst main, no water to a critical customer, sewage overflowing into a waterway, or anything that sounds like contamination.</v>
-
-0012-620
-00:10:20.000 --> 00:10:50.000
-<v Ruth Kowalczyk>Critical customer is hospitals, dialysis and anyone on the life support register.</v>
-
-0013-760
+0007-760
 00:12:40.000 --> 00:13:10.000
 <v Ruth Kowalczyk>The life support register is a flag on the account in Salesforce. Agents are meant to check it, but on a busy morning they don't always.</v>
 
-0014-920
-00:15:20.000 --> 00:15:41.000
-<v Arjun Mehta>If this worked well, what would it look like from the agent's seat?</v>
+0008-941
+00:15:41.000 --> 00:16:11.000
+<v Daniel Reyes>If there's any P1 signal, the system has to suggest P1. The model doesn't get to talk itself down. And nothing goes to the field without a person approving it.</v>
 
-0015-941
-00:15:41.000 --> 00:16:02.000
-<v Daniel Reyes>The case comes in, the system suggests the type and the priority and drafts the work order, and the agent checks it and clicks approve.</v>
+0009-980
+00:16:20.000 --> 00:16:40.000
+<v Ruth Kowalczyk>And show the agents why. They won't trust a priority with no reason.</v>
 
-0016-962
-00:16:02.000 --> 00:16:32.000
-<v Daniel Reyes>But I want to be clear. Nothing goes to the field without a person approving it. Not in this phase anyway.</v>
-
-0017-1085
+0010-1085
 00:18:05.000 --> 00:18:35.000
-<v Daniel Reyes>Speed matters too. For P2 web forms the median from contact to work order is about forty minutes, mostly because the web forms get worked in batches every hour.</v>
+<v Daniel Reyes>For P2 web forms the median from contact to work order is about forty minutes, because the web forms get worked in batches every hour.</v>
 
-0018-1290
-00:21:30.000 --> 00:21:58.000
-<v Ruth Kowalczyk>The other thing is odour and taste. Those get typed as water quality other half the time, which means nobody looks at them as a cluster.</v>
+0011-1290
+00:21:30.000 --> 00:22:00.000
+<v Ruth Kowalczyk>Leaks are a mess. Leak customer side versus leak network side, agents guess, and if it's customer side we shouldn't be sending a crew at all.</v>
 
-0019-1318
-00:21:58.000 --> 00:22:28.000
-<v Ruth Kowalczyk>And leaks are a mess. Leak customer side versus leak network side, agents guess, and if it's customer side we shouldn't be sending a crew at all.</v>
-
-0020-1485
-00:24:45.000 --> 00:25:02.000
-<v Arjun Mehta>What history do we have to learn from?</v>
-
-0021-1502
-00:25:02.000 --> 00:25:32.000
-<v Daniel Reyes>Three years of cases in Salesforce. Around three hundred thousand, give or take. Lachlan can tell you about the Maximo side.</v>
-
-0022-1630
+0012-1630
 00:27:10.000 --> 00:27:40.000
-<v Ruth Kowalczyk>Fair warning, the free text is messy. Agents use shorthand. NWS is no water supply, BM is burst main, CS is customer side.</v>
+<v Ruth Kowalczyk>Fair warning, the free text is messy. NWS is no water supply, BM is burst main, CS is customer side.</v>
 
-0023-1800
-00:30:00.000 --> 00:30:22.000
-<v Marcus Oduya>Let me play back actions. Daniel to send the case type list and a sample from the QA audit. Arjun to propose a labelled test set.</v>
-
-0024-1822
+0013-1822
 00:30:22.000 --> 00:30:40.000
-<v Ruth Kowalczyk>My team can relabel cases for you. If you give us a spreadsheet we could do six hundred by the sixth of November.</v>
+<v Ruth Kowalczyk>My team can relabel cases for you. Give us a spreadsheet and we could do six hundred by the sixth of November.</v>
 
-0025-1840
-00:30:40.000 --> 00:31:10.000
-<v Arjun Mehta>That would be ideal. Six hundred is a good gold set to start.</v>
+0014-1865
+00:31:05.000 --> 00:31:30.000
+<v Daniel Reyes>With the change freeze over Christmas, the earliest we could pilot is the twelfth of January. I can give you fifteen agents.</v>
 
-0026-1940
+0015-1940
 00:32:20.000 --> 00:32:41.000
 <v Daniel Reyes>One thing I'm not sure about. After hours we use an outsourced provider. I don't know if they're in scope.</v>
 
-0027-1961
+0016-1961
 00:32:41.000 --> 00:32:53.000
 <v Marcus Oduya>I'll check the SOW and come back to you. Let's park it as open.</v>

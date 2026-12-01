@@ -11,9 +11,9 @@ Key points
 - Salesforce cases currently land in the lakehouse via a nightly extract. Triage needs cases within minutes, so the team discussed platform events versus polling the Salesforce API.
 - Maximo work order and asset history can be read through the Maximo REST API. Lachlan said roughly 1.2 million work orders exist since the 2014 migration.
 - Lachlan is not comfortable with the integration creating approved work orders. He is open to creating work orders in WAPPR (waiting on approval) status using a dedicated API user with limited rights, subject to the change advisory board.
-- Priya said all customer data must stay in Australia. Model choice depends on which foundation models are served from Australia East through Databricks Model Serving. Owen to confirm.
-- SharePoint access for the SOP library needs a Microsoft Graph app registration, which typically takes about three weeks through IT security.
 - ArcGIS asset layers are available as a feature service and can be read nightly. Triage will use them to match a reported street and suburb to the nearest network asset and maintenance zone for the draft work order.
+- Priya said all customer data must stay in Australia. Model choice depends on which foundation models are served from Australia East through Databricks Model Serving. Owen to confirm.
+- Priya said a privacy impact assessment and Responsible AI committee sign-off are needed before the pilot. Helen Marsh owns the PIA and needs the draft by 25 November for the committee on 9 December. The draft will propose keeping prompt logs for 90 days for debugging and evaluation.
 
 Decisions
 - Phase 1 triage will poll Salesforce every 5 minutes. Platform events are deferred.
@@ -21,6 +21,6 @@ Decisions
 
 Action items
 - Owen: confirm which foundation models are available in Australia East and the data processing terms. Due 6 November.
-- Priya: raise the Graph app registration request this week.
 - Lachlan: create a limited Maximo API user for test, and take the WAPPR proposal to CAB on 12 November.
 - Bek: land three years of Salesforce cases and Maximo work orders in bronze.
+- Marcus: send the PIA draft to Helen by 25 November.

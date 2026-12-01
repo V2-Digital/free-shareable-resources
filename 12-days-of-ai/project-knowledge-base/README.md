@@ -1,8 +1,8 @@
 # Project knowledge harness
 
-A worked example of a plain-markdown knowledge base that an AI coding agent (Claude Code or Codex) keeps up to date for a consulting engagement. You drop raw material in an inbox, the agent converts it, files the original as evidence and updates a small set of curated, cited notes. Everyone then asks questions against those notes rather than against a pile of transcripts.
+A worked example of a plain-markdown knowledge base that Claude Code keeps up to date for a consulting engagement. You drop raw material in an inbox, the agent converts it, files the original as evidence and updates a small set of curated, cited notes. Everyone then asks questions against those notes rather than against a pile of transcripts.
 
-Everything in this repository is fictional. Tallowood Water, Halyard Analytics, Project Wayfinder, every person, number, date and document were invented for the example. Any resemblance to real organisations or people is unintended. Example domains use `.example`.
+Everything in this example is fictional. Tallowood Water, Halyard Analytics, Project Wayfinder, every person, number, date and document were invented for the example. Any resemblance to real organisations or people is unintended. Example domains use `.example`.
 
 ## Why
 
@@ -19,7 +19,7 @@ Engagements generate a lot of loosely structured material: meeting captions, AI 
 | `02_context/` | Curated topic notes, the source of truth. Start at `00 Index.md`. Diagrams in `02_context/diagrams/` as Mermaid `.mmd` plus PNG. |
 | `03_processed/` | A markdown conversion of every processed source, with the original file beside it. Evidence, not reading material. |
 | `04_work/` | Working analysis (draft designs, reviews). Not agreed facts. |
-| `.claude/skills/process-inbox/` | The inbox processing skill. Claude Code loads it as a skill; Codex is pointed to the same file by `AGENTS.md`. |
+| `.claude/skills/process-inbox/` | The inbox processing skill. |
 
 The whole folder is also an Obsidian vault, so `[[wikilinks]]`, heading links, backlinks and the graph view work if you open it in Obsidian. Obsidian is optional.
 
@@ -44,11 +44,11 @@ The rules that make it trustworthy:
 
 ## Try it
 
-1. Open this folder in Claude Code (or Codex).
+1. Open this folder in Claude Code.
 2. Ask a question, for example "What is the current P1 recall on triage and what is the target?" The agent should answer from `02_context` with citations.
 3. Ask something the notes do not cover, for example "What is the Phase 2 budget?" It should say the notes do not cover it and suggest adding a source.
 4. Say "process the inbox". Two files are waiting: a steering committee transcript and an email about the privacy impact assessment. Watch the agent convert them, move them to `03_processed`, update the notes and the index, and report what changed and what conflicts.
-5. Tell it something without a source, for example "Nina told me agents want the reason shown above the priority." It should record that under `Unconfirmed input` in the relevant note.
+5. Tell it something without a source, for example "Ruth told me agents want the reason shown above the priority." It should record that under `Unconfirmed input` in the relevant note.
 
 To reset after trying it: `git checkout -- . && git clean -fd`.
 
@@ -63,4 +63,4 @@ To reset after trying it: `git checkout -- . && git clean -fd`.
 
 This section orients the agent. It is not a source; facts about the project belong in `02_context` with citations.
 
-Halyard Analytics is delivering Project Wayfinder Phase 1 for Tallowood Water, a regional water utility. It is a 12-week AI implementation on Databricks with two use cases: AI triage of customer fault reports into draft Maximo work orders for human approval, and a cited knowledge assistant for field crews over SOPs, asset manuals and work order history. Systems involved: Salesforce Service Cloud, IBM Maximo, SharePoint, ArcGIS and Databricks (Unity Catalog, Vector Search, Model Serving, MLflow evaluation, Databricks Apps). The notes are maintained from the Halyard side.
+Halyard Analytics is delivering Project Wayfinder Phase 1 for Tallowood Water, a regional water utility. It is a 12-week AI implementation on Databricks: triage of customer fault reports into a suggested fault type, priority and draft Maximo work order, approved by a contact centre agent. Systems involved: Salesforce Service Cloud, IBM Maximo, ArcGIS and Databricks (Unity Catalog, Model Serving, MLflow evaluation, Databricks Apps). The notes are maintained from the Halyard side.
