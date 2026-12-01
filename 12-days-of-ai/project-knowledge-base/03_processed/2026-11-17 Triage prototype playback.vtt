@@ -1,0 +1,57 @@
+WEBVTT
+
+0001-8
+00:00:08.000 --> 00:00:38.000
+<v Marcus Oduya>Okay, we've got Daniel, Ruth and Nina. Margaret is joining a bit later. Arjun, over to you.</v>
+
+0002-70
+00:01:10.000 --> 00:01:40.000
+<v Arjun Mehta>So this is a test case coming in from the web form. Watch the side panel in Salesforce. In about twenty seconds you get a suggested case type, a priority and a draft work order.</v>
+
+0003-102
+00:01:42.000 --> 00:02:12.000
+<v Arjun Mehta>The agent can edit any field, then approve, and only then does the draft go to Maximo.</v>
+
+0004-390
+00:06:30.000 --> 00:06:55.000
+<v Ruth Kowalczyk>I like the draft, it's much cleaner than what we type. But I want to see why it thinks it's a P2. Agents won't trust a number with no reason.</v>
+
+0005-415
+00:06:55.000 --> 00:07:25.000
+<v Nina Park>We can show a one line reason and the phrases it picked up on. I'll mock that up this week.</v>
+
+0006-585
+00:09:45.000 --> 00:10:12.000
+<v Daniel Reyes>Here's a rule I want. If there's any P1 signal, the life support flag, or words like burst or sewage in the creek, it has to suggest P1. The model doesn't get to talk itself down from that.</v>
+
+0007-612
+00:10:12.000 --> 00:10:42.000
+<v Arjun Mehta>Agreed. We'll put a deterministic rule layer on top of the model. Rules can raise the priority, the model can never lower it below what the rules say.</v>
+
+0008-800
+00:13:20.000 --> 00:13:48.000
+<v Ruth Kowalczyk>Also, forty six case types is too many for this. The top twelve fault types cover something like ninety one percent of the volume.</v>
+
+0009-828
+00:13:48.000 --> 00:14:18.000
+<v Daniel Reyes>Let's do that. Model suggests one of the twelve, or other and the agent picks.</v>
+
+0010-1020
+00:17:00.000 --> 00:17:20.000
+<v Margaret Oyelaran>Sorry I'm late. When do we see actual numbers on accuracy?</v>
+
+0011-1040
+00:17:20.000 --> 00:17:50.000
+<v Arjun Mehta>The evaluation review is next Tuesday, the twenty fourth. We'll have results on Ruth's gold set.</v>
+
+0012-1180
+00:19:40.000 --> 00:20:10.000
+<v Margaret Oyelaran>Good. The board keeps asking me about phone calls. I know voice isn't in this phase. I want a view on voice for phase two by the end of January.</v>
+
+0013-1230
+00:20:30.000 --> 00:20:51.000
+<v Marcus Oduya>So to summarise. Prototype accepted with changes. Show the reason, rule layer for P1, restrict to twelve types plus other.</v>
+
+0014-1251
+00:20:51.000 --> 00:21:03.000
+<v Daniel Reyes>Yep, happy with that.</v>
