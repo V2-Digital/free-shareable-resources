@@ -1,6 +1,6 @@
 # V2 AI Free Shareable Resources
 
-Free code resources from V2 AI, an AI-native enterprise consultancy. Each resource helps team gain some insights into some of the best practices V2 AI are implementing within the industry today across Agentic Coding and Systems.
+Free code resources from V2 AI, an AI-native enterprise consultancy. Each resource provides insights into some of the best practices V2 AI are implementing within enterprise AI.
 
 ## How to Use This Repository
 
