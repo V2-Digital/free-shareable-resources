@@ -1,0 +1,28 @@
+From: Helen Marsh <helen.marsh@tallowoodwater.example>
+To: Grace Whitfield <grace.whitfield@halyard.example>, Priya Natarajan <priya.natarajan@tallowoodwater.example>
+Cc: Margaret Oyelaran <margaret.oyelaran@tallowoodwater.example>, Marcus Oduya <marcus.oduya@halyard.example>
+Subject: Wayfinder privacy impact assessment: outcome
+Date: Fri, 27 Nov 2026 14:20:33 +1100
+Message-ID: <wayfinder-pia-0027@tallowoodwater.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Hi Grace and Priya,
+
+I have finished reviewing the Wayfinder privacy impact assessment. The outcome is conditional approval. The conditions are:
+
+1. Customer names, phone numbers and email addresses are removed before any text is sent to the model.
+2. Addresses are reduced to street and suburb before they reach the model. House or unit numbers must not be sent.
+3. The life support flag may be used by the rule layer, but must not be included in model prompts.
+4. Prompt and response logs are retained for 30 days, then deleted. This replaces the 90 days proposed in the draft.
+5. The model provider must not retain or train on Tallowood data. Priya to confirm the contractual position.
+6. Responsible AI committee sign-off on 9 December is required before the pilot starts.
+
+Condition 4 differs from the draft PIA, so please update the logging design.
+
+Regards,
+Helen Marsh
+Privacy and Risk Officer | Tallowood Water
+
+This email and any attachments are confidential. If you are not the intended recipient please delete it.
