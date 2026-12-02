@@ -17,7 +17,8 @@ Read these before changing behaviour. They explain why the code is the way it is
 
 - `docs/intent.md`: the outcome, the shape the design should grow into, and the principles it must not break
 - `docs/specs/`: how each capability should behave now (the live specification)
-- `docs/changes/`: why each change was made and when (the change history)
+- `docs/changes/`: in-flight changes and the reasoning behind them
+- `docs/changes/archive/`: shipped changes, kept with the date they landed (the change history)
 - `docs/decisions/`: trade-offs we accepted, when, and why
 
 ## Record intent with every change
@@ -27,6 +28,7 @@ When a change alters behaviour:
 1. Copy `docs/changes/_template.md` to `docs/changes/YYYY-MM-DD-<name>.md` and fill it in before writing code.
 2. Update the affected spec in `docs/specs/` in the same pull request.
 3. If you chose between real options, add a decision record in `docs/decisions/`.
+4. When the change merges, move its record to `docs/changes/archive/`.
 
 ## Rules
 

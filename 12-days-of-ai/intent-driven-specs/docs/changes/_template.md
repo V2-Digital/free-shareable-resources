@@ -3,7 +3,7 @@
 - Date: YYYY-MM-DD
 - Discussion: <link to the issue, pull request or thread>
 
-Copy this file to `YYYY-MM-DD-<name>.md` before you start. Once the change ships, leave it as it is. It is the history.
+Copy this file to `YYYY-MM-DD-<name>.md` before you start. When the change merges, move the file to `archive/` and leave it as it is. It is the history.
 
 ## Why
 

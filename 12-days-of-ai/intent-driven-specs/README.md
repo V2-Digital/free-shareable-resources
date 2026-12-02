@@ -44,7 +44,9 @@ CLAUDE.md                  lean root file: commands, pointers, a few rules (or A
 docs/
   intent.md                project-wide intent: outcome, target shape, principles, trade-offs
   specs/_template.md       live specification, one file per capability
-  changes/_template.md     change record, one dated file per change
+  changes/_template.md     change record, one dated file per change in flight
+  changes/archive/         shipped changes, kept as dated history
+    2026-11-14-add-refund-flow.md   example of an archived change
   decisions/0000-template.md   decision record, one per real trade-off
 src/                       your code, with comments pointing back to docs/
 ```
