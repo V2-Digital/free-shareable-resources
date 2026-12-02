@@ -37,49 +37,50 @@ These cover the vision as well as the task. The agent handles the detail of each
 
 ## What is in this folder
 
-This folder is a worked example for a fictional payments service. Copy the parts you need.
+A scaffold you can copy into your repo. Every file is a template with placeholders.
 
 ```text
-CLAUDE.md                       lean root file: commands, pointers, a few rules (or AGENTS.md)
-openspec/
-  project.md                    project-wide intent: outcome, target shape, principles, trade-offs
-  specs/                        live specification, one folder per capability
-    refunds/spec.md
-    ledger/spec.md
-  changes/
-    add-partial-refunds/        a change in flight
-      proposal.md               why, for whom, principles touched, trade-offs
-      design.md                 options considered and the one chosen
-      tasks.md                  the build plan
-      specs/refunds/spec.md     the spec updates this change makes
-    archive/
-      2026-11-14-add-refund-flow/   a shipped change, kept as dated history
-docs/decisions/                 decision records, one per real trade-off
-  0000-template.md
-  0001-integers-for-money.md
-  0002-append-only-ledger.md
-  0003-adapters-for-payment-methods.md
-src/                            sample code only, to show code pointing back to its intent
-  core/money.ts
-  ledger/ledger.ts
-  refunds/refund.ts
+CLAUDE.md                  lean root file: commands, pointers, a few rules (or AGENTS.md)
+docs/
+  intent.md                project-wide intent: outcome, target shape, principles, trade-offs
+  specs/_template.md       live specification, one file per capability
+  changes/_template.md     change record, one dated file per change
+  decisions/0000-template.md   decision record, one per real trade-off
 ```
 
-The root file points. The intent explains why. Specs, proposals and decision records live in the repo and change with the code.
+The root file points. The intent explains why. Specs, change records and decision records live in the repo and change with the code.
 
-The code in `src/` is a sample. Each file links in a comment to the spec and decision records that explain it, so a reader (or an agent) can go from any line to its why.
+## A short example
+
+Here is part of a change record for a payments service, `docs/changes/2026-11-20-partial-refunds.md`:
+
+```markdown
+## Why
+Merchants raise support tickets to refund part of an order.
+
+## Principles it touches
+- Money stays in integer cents.
+- Each partial refund is a new ledger entry. Nothing is updated in place.
+
+## Trade-offs
+- We work out the refundable amount by summing ledger entries instead of
+  storing a running total. Reads are slower. We keep one source of truth.
+```
+
+The same pull request updates `docs/specs/refunds.md` with the new behaviour. The code can then point back to its intent in a comment:
+
+```ts
+// Why: docs/specs/refunds.md, docs/decisions/0002-append-only-ledger.md
+export function refund(paymentId: string, amount: Money) { ... }
+```
+
+From any line, a reader (or an agent) can get to the reason behind it.
 
 ## Choosing a framework
 
-Any framework works if it gives you a live specification and a change history in the repo.
+Plain versioned markdown is enough, which is what this scaffold uses. Any framework works if it gives you a live specification and a change history in the repo.
 
-I use [OpenSpec](https://github.com/Fission-AI/OpenSpec). Its model maps to the idea like this:
-
-- `openspec/specs/` holds the live specification.
-- `openspec/changes/` holds proposed changes, each with its reasoning and spec updates.
-- Archiving a change merges its updates into the specs and keeps the change as dated history.
-
-A plain folder of versioned markdown also works, for example `docs/specs/` and `docs/decisions/`.
+If you want tooling, [OpenSpec](https://github.com/Fission-AI/OpenSpec) follows the same model: `openspec/specs/` is the live specification, `openspec/changes/` holds each change with its reasoning, and archiving a change merges its updates into the specs and keeps the change as dated history.
 
 ## Getting started
 
