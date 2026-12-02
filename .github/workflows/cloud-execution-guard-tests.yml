@@ -1,0 +1,35 @@
+name: cloud execution guard tests
+
+on:
+  push:
+    paths:
+      - "12-days-of-ai/cloud-execution-guard/**"
+      - ".github/workflows/cloud-execution-guard-tests.yml"
+  pull_request:
+    paths:
+      - "12-days-of-ai/cloud-execution-guard/**"
+      - ".github/workflows/cloud-execution-guard-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        python: ["3.8", "3.12", "3.x"]
+        exclude:
+          # Python 3.8 is tested on Linux only. The macOS runners are Apple silicon, where
+          # setup-python may not offer a 3.8 build.
+          - os: macos-latest
+            python: "3.8"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Run the tests
+        run: python -W error -m unittest discover -s 12-days-of-ai/cloud-execution-guard/tests -v
