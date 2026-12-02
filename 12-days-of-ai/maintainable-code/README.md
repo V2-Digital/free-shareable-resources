@@ -1,21 +1,21 @@
-# Maintable Code
+# Maintainable Code
 
 ## The idea
 
-Good quality software is easier to evolve and maintain for humans and non-humans alike.
+Good-quality software is easier to evolve and maintain for humans and non-humans alike.
 Our challenge is: how do we keep code quality high when we no longer author the code?
 When we no longer have that deep understanding of it that comes from writing it ourselves.
 
-By establishing your project's quality measures early.
+Establish your project's quality measures early.
 Specify whatever makes sense for your project, eg. architecture, design, coding and testing.
 Refine these measures as your project evolves.
 
 _Encode them as rules and enforce them with tests._
 
 Once they are in place, you can build a new feature with a standard development loop.
-The key step is requirements / specification.
+The key step is requirements and specification.
 Use a skill such as [grill-me](https://github.com/mattpocock/skills/blob/main/skills/productivity/grill-me/SKILL.md).
-Take your time and think deeply here as there is clear ROI.
+Take your time and think deeply here as the return is clear.
 If your model asks for a decision, ask it for more detail if it's not clear what you're deciding or what the impact might be.
 Out of the specification comes the detailed build plan.
 
@@ -34,22 +34,22 @@ Now you're done.
 
 [CLAUDE.md](CLAUDE.md) contains some template guidelines that you can modify to suit your needs.
 
-## Kinds of check script
+## Kinds of check scripts
 
 Write one script for each kind that the project needs.
 There may be other checks that are appropriate for your project.
 
 | Kind | Guards |
 |---|---|
-| Structure | Layer direction, and no loops between classes |
+| Structure | Layer direction, with no circular dependencies between classes |
 | Coverage | Each class with logic has its own test |
 | Drift | A value or a document list that must match the code |
 | Schema | Declared indexes and constraints exist in the database |
 | Dependencies | Known security problems in packages |
-| Style | Run the appropriate linter and fix all issues |
+| Style | Formatting and lint rules |
 
 Group the scripts under one command (eg. `static-checks`) and run them at key moments.
 
-## Further Reading
+## Further reading
 
 - [Code quality affects AI token costs](https://codescene.com/blog/does-code-quality-affect-ai-token-costs)

@@ -1,27 +1,27 @@
 # Development rules template section for CLAUDE.md
 
 Copy the sections below into your project's `CLAUDE.md`.
-Adjusts the sub-sections, rules and reasons to suit your needs.
-Write the rule enforcement scripts, eg. use ArchUnit for architecture.
+Adjust the subsections, rules and reasons to suit your needs.
+Write the rule-enforcement scripts, eg. use ArchUnit for architecture.
 Fill in the commands in the "Checks" table.
 
-## Development Rules
+## Development rules
 
 ### Development loop
 
-The steps for a new feature or bug-fix are:
+The steps for a new feature or bug fix are:
 
 - Planning and designing: work with the developer on the up-front planning. Resolve all open decisions before building. Take the time to do this properly.
 - Building: coding, testing and rule checks. Implement the design, verify it with tests and ensure the rules have not been broken. Iterate here until all the tests and rule checks pass.
-- Maintainability: extra step to ensure code health. Run an adversarial code review for maintainability and address all the issues. Verify again. Update your quality rules if appropriate. Now the loop is done.
+- Maintainability: an extra step to ensure code health. Run an adversarial code review for maintainability and address all the issues. Verify again. Update your quality rules if appropriate. Now the loop is done.
 
 ### Architecture
 
 - Keep clean layers. Use controller, service, repository, model.
 - A layer calls only the layer below it.
 - Keep classes small, and inject their dependencies.
-- Guard a rule with a script when you can. A script fails the build. A
-  written rule is only read. Write each script after an incident, and name
+- Guard a rule with a script when you can. A script fails the build.
+  A written rule is only read. Write each script after an incident, and name
   the incident in the script header.
 - Keep one source of truth. A rule, a field list or a limit lives in one
   place. Other code reads it.
