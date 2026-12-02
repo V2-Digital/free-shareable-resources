@@ -16,7 +16,7 @@ The hook reads the command text. It never runs the command and makes no network 
 ## Requirements
 
 - Claude Code
-- Python 3.8 or later, standard library only
+- Python 3.11 or later, standard library only
 - macOS or Linux. Windows is untested.
 
 ## Install
