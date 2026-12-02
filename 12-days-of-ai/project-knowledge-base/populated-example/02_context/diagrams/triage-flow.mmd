@@ -1,0 +1,12 @@
+flowchart TD
+  A[New case in Salesforce<br/>email, web form or typed call notes] --> B[Poll every 5 minutes]
+  B --> C[Redact names, phones, emails]
+  C --> D[Model suggests fault type,<br/>priority, draft work order, reason]
+  D --> E{Rule layer<br/>any P1 signal?}
+  E -- yes --> F[Set P1<br/>model cannot lower it]
+  E -- no --> G[Keep model priority]
+  F --> H[Suggestion in Salesforce side panel]
+  G --> H
+  H --> I{Agent reviews}
+  I -- edits and approves --> J[Work order created in Maximo<br/>WAPPR status]
+  I -- rejects --> K[Agent triages manually]

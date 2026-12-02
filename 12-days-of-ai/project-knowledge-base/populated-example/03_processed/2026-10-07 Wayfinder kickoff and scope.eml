@@ -1,0 +1,71 @@
+From: Grace Whitfield <grace.whitfield@halyard.example>
+To: Margaret Oyelaran <margaret.oyelaran@tallowoodwater.example>, Daniel Reyes <daniel.reyes@tallowoodwater.example>
+Cc: Priya Natarajan <priya.natarajan@tallowoodwater.example>, Marcus Oduya <marcus.oduya@halyard.example>
+Subject: RE: Wayfinder kickoff and scope
+Date: Wed, 07 Oct 2026 16:42:10 +1100
+Message-ID: <wayfinder-0007@halyard.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Hi Daniel,
+
+Good question. Call notes that agents type into the Salesforce case are text, so they are in scope for triage. What is out of scope for Phase 1 is the call audio itself and any speech to text (SOW, Exclusions). That keeps phone contacts partly covered from day one.
+
+Kickoff is confirmed for Monday 19 October, 10am, at the Tallowood office. Priya, could we have Databricks workspace access for Arjun and Bec by Friday 16 October?
+
+Kind regards,
+Grace Whitfield
+Engagement Director | Halyard Analytics
+
+This email and any attachments are confidential. If you are not the intended recipient please delete it.
+
+From: Daniel Reyes <daniel.reyes@tallowoodwater.example>
+Sent: Tuesday, 6 October 2026 11:05 AM
+To: Grace Whitfield; Margaret Oyelaran
+Cc: Priya Natarajan; Marcus Oduya
+Subject: RE: Wayfinder kickoff and scope
+
+Hi Grace,
+
+Thanks for the summary. One thing to flag: about 62% of our fault contacts come in by phone. If phone is out, triage only sees around a third of the volume.
+
+Do the notes agents type during a call count as text? They go into the case description.
+
+Daniel
+
+From: Grace Whitfield <grace.whitfield@halyard.example>
+Sent: Friday, 2 October 2026 3:18 PM
+To: Margaret Oyelaran
+Cc: Daniel Reyes; Priya Natarajan; Marcus Oduya
+Subject: RE: Wayfinder kickoff and scope
+
+Hi Margaret,
+
+Thank you, and great to have the SOW countersigned. A quick playback of what Phase 1 covers so we start aligned:
+
+1. Fault triage: suggested case type, priority and a draft Maximo work order for email and web form contacts, approved by an agent before anything is sent. Piloted with contact centre agents.
+2. Evaluation and guardrails throughout, with a pilot readout at the end of the 12 weeks.
+
+Not in Phase 1: call audio and speech to text, automated dispatch without human approval, and integrations beyond Salesforce, Maximo and ArcGIS.
+
+Marcus will send a kickoff invite for the week of 19 October.
+
+Grace
+
+From: Margaret Oyelaran <margaret.oyelaran@tallowoodwater.example>
+Sent: Tuesday, 29 September 2026 9:02 AM
+To: Grace Whitfield
+Cc: Daniel Reyes; Priya Natarajan
+Subject: Wayfinder kickoff and scope
+
+Hi Grace,
+
+The SOW is countersigned, so we're good to go. Welcome aboard.
+
+From my side the priority is triage. The board is focused on P1 response times after the Hendry Street main burst in August, and I want something in agents' hands by January.
+
+I'm assuming we can include the phone calls, since that's where most of the volume is? Happy to discuss.
+
+Thanks,
+Margaret
