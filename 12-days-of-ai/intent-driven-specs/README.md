@@ -47,7 +47,7 @@ docs/
   specs/_template.md       live specification, one file per capability
   changes/_template.md     change record, one dated file per change in flight
   changes/archive/         shipped changes, kept as dated history
-    2026-11-14-add-refund-flow.md   what an archived change record looks like
+    YYYY-MM-DD-example-change.md    what an archived change record looks like
   decisions/0000-template.md   decision record, one per real trade-off
 src/                       your code, with comments pointing back to docs/
 ```
@@ -61,7 +61,7 @@ The root file points. The intent explains why. Specs, change records and decisio
 1. Copy `docs/changes/_template.md` to `docs/changes/YYYY-MM-DD-<name>.md` and write the intent before any code.
 2. Build the change in `src/`. Update the affected spec in `docs/specs/` in the same pull request.
 3. If you chose between real options, add a decision record in `docs/decisions/`.
-4. When the pull request merges, move the change record to `docs/changes/archive/`. See `2026-11-14-add-refund-flow.md` for what one looks like.
+4. When the pull request merges, move the change record to `docs/changes/archive/`. See `YYYY-MM-DD-example-change.md` for what one looks like.
 
 ## A short example
 
