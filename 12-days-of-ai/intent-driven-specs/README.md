@@ -46,6 +46,7 @@ docs/
   specs/_template.md       live specification, one file per capability
   changes/_template.md     change record, one dated file per change
   decisions/0000-template.md   decision record, one per real trade-off
+src/                       your code, with comments pointing back to docs/
 ```
 
 The root file points. The intent explains why. Specs, change records and decision records live in the repo and change with the code.
