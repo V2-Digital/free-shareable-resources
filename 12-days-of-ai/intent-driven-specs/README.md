@@ -2,7 +2,7 @@
 
 Agents write most of the code these days, but the engineer still owns the intent behind it.
 
-This resource describes a light way to record that intent so people and agents can find it. It includes a worked example you can copy into your own repo.
+This resource describes a light way to record that intent so people and agents can find it. It includes a scaffold you can copy into your own repo.
 
 ## The problem
 
@@ -16,7 +16,7 @@ Git history does not fill the gap either. A commit explains why a line changed a
 2. **Give intent its own place in the repo.** The root file points to it, and the agent reads it when the task needs it.
 3. **Keep two kinds of intent record:**
    - A **live specification** that describes how the system should behave now. It changes with the code.
-   - A **change history** that records why each change was made, when, and what was discussed. It stays in the repo, so squash merges cannot erase it.
+   - A **change history** that records why each change was made, when, and what was discussed. A change record sits in `docs/changes/` while the work is in flight and moves to `docs/changes/archive/` when it merges. It stays in the repo, so squash merges cannot erase it.
 
 | Record | Answers | Changes over time |
 |---|---|---|
@@ -37,10 +37,11 @@ These cover the vision as well as the task. The agent handles the detail of each
 
 ## What is in this folder
 
-A scaffold you can copy into your repo. Every file is a template with placeholders.
+A scaffold you can copy into your repo. Every file is a template with placeholders, apart from one archived change kept as an example.
 
 ```text
-CLAUDE.md                  lean root file: commands, pointers, a few rules (or AGENTS.md)
+AGENTS.md                  lean root file: commands, pointers, a few rules
+CLAUDE.md                  one line, `@AGENTS.md`, so Claude Code reads the same file
 docs/
   intent.md                project-wide intent: outcome, target shape, principles, trade-offs
   specs/_template.md       live specification, one file per capability
@@ -52,6 +53,15 @@ src/                       your code, with comments pointing back to docs/
 ```
 
 The root file points. The intent explains why. Specs, change records and decision records live in the repo and change with the code.
+
+`AGENTS.md` is the root file most coding agents read. Claude Code reads `CLAUDE.md`, so that file imports `AGENTS.md` and you keep one copy. If your team only uses one agent, keep just the file it reads.
+
+## How a change flows
+
+1. Copy `docs/changes/_template.md` to `docs/changes/YYYY-MM-DD-<name>.md` and write the intent before any code.
+2. Build the change in `src/`. Update the affected spec in `docs/specs/` in the same pull request.
+3. If you chose between real options, add a decision record in `docs/decisions/`.
+4. When the pull request merges, move the change record to `docs/changes/archive/`. See `2026-11-14-add-refund-flow.md` for what one looks like.
 
 ## A short example
 
@@ -89,6 +99,7 @@ If you want tooling, [OpenSpec](https://github.com/Fission-AI/OpenSpec) follows 
 
 1. Trim your root file to commands, actionable rules and pointers.
 2. Move anything that explains why into your intent folders.
-3. For your next feature, write the intent first using the four points above, and commit it in the same pull request as the code.
+3. Copy `AGENTS.md`, `CLAUDE.md` and `docs/` into your repo and fill in `docs/intent.md`.
+4. For your next feature, write the intent first using the four points above, and commit it in the same pull request as the code.
 
 You'll thank yourself in 6 months.
