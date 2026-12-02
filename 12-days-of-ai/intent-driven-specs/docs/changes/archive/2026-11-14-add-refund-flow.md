@@ -1,43 +1,38 @@
-# Add refund flow
+# <Change title>
 
-- Date: 2026-11-14
+- Date: <date the change merged, matching the file name>
 - Discussion: <link to the issue, pull request or thread>
 
-An example of a shipped change. It moved to `archive/` when it merged, and stays here as the record of why refunds work the way they do.
+A shipped change. It moved here from `docs/changes/` when its pull request merged. Don't edit it after that. It is the record of why the change was made at that moment.
 
 ## Why
 
-Merchants had no way to refund a customer. Support issued refunds by hand through the payment provider's dashboard, so the ledger and the provider drifted apart.
+<The problem as it stood then, and who raised it.>
 
 ## Outcome, and for whom
 
-Merchants can refund a settled payment in full themselves. Finance sees every refund in the ledger.
+<What became true once this shipped, and who benefited.>
 
 ## How it fits the target shape
 
-A new refunds module that writes to the ledger. No payment adapter changes.
+<Which parts of the system changed, and which stayed untouched.>
 
 ## Principles it touches
 
-- Money stays in integer cents.
-- A refund is a new ledger entry. The original payment is never edited.
+- <Which principles from ../../intent.md applied, and how the change respected them.>
 
 ## Trade-offs
 
-- Full refunds only for now. Partial refunds need concurrency handling, so we left them for a later change.
+- <What was given up, and what it bought. Link any decision record.>
 
 ## Spec updates
 
-- Added `specs/refunds.md` with two rules: full refunds on settled payments, and no refunds on pending payments.
+- <Which files in ../../specs/ changed, and how.>
 
 ## Out of scope
 
-- Partial refunds.
-- Refunds in a different currency from the original payment.
+- <What this change deliberately left for later.>
 
 ## Tasks
 
-- [x] Add `refund()` for settled payments
-- [x] Reject refunds on pending payments
-- [x] Add `specs/refunds.md`
-- [x] Run the lint and tests
+- [x] <Every task ticked off by the time the change merged>

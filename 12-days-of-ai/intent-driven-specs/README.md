@@ -37,7 +37,7 @@ These cover the vision as well as the task. The agent handles the detail of each
 
 ## What is in this folder
 
-A scaffold you can copy into your repo. Every file is a template with placeholders, apart from one archived change kept as an example.
+A scaffold you can copy into your repo. Every file is a template with placeholders.
 
 ```text
 AGENTS.md                  lean root file: commands, pointers, a few rules
@@ -47,7 +47,7 @@ docs/
   specs/_template.md       live specification, one file per capability
   changes/_template.md     change record, one dated file per change in flight
   changes/archive/         shipped changes, kept as dated history
-    2026-11-14-add-refund-flow.md   example of an archived change
+    2026-11-14-add-refund-flow.md   what an archived change record looks like
   decisions/0000-template.md   decision record, one per real trade-off
 src/                       your code, with comments pointing back to docs/
 ```
