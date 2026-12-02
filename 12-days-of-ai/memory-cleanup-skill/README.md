@@ -33,7 +33,11 @@ Removals copy each file and the current `MEMORY.md` to `~/.claude/memory-backups
 python3 ~/.claude/skills/memory-cleanup/scripts/remove_memories.py --restore <backup-folder> --apply
 ```
 
-Deleting memory files by hand leaves no backup. If the memory folder may be shared with other people or projects, the skill warns you and won't delete without your explicit confirmation.
+Deleting memory files by hand leaves no backup.
+
+## Shared Memory Folders
+
+Auto memory is normally private to your machine, but it can be redirected. The skill treats a folder as possibly shared when `autoMemoryDirectory` comes from the repo's `.claude/settings.json` or managed settings, when `CLAUDE_CODE_PROJECT_DIR_NAME` is set, or when the folder is outside your Claude config directory (`~/.claude` by default). It then warns you up front, and removal refuses to run until you explicitly confirm (`--confirm-shared`).
 
 ## Limitations
 
