@@ -2,7 +2,7 @@
 
 Agents write most of the code these days, but the engineer still owns the intent behind it.
 
-**Why do this?** Write down what the system should do, and why, before you build it, and let that spec drive the work. Agents build to the spec instead of guessing from the code. Reviewers can check a pull request against what was intended. Six months later, you or the next agent can see why the code is the way it is, without digging through Slack threads or squashed commits.
+Code shows what was built. It doesn't show what was meant. An agent working from code alone will guess at intent, and every guess pulls the design a little further off course. Write the intent down first and let the spec drive development. Agents build to it, reviewers check against it, and anyone who opens the code later can trace it back to a reason. This is the difference between a codebase that drifts and one that explains itself.
 
 This resource describes a light way to record that intent so people and agents can find it. It includes a scaffold you can copy into your own repo.
 
