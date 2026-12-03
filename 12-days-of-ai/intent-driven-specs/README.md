@@ -2,9 +2,9 @@
 
 Agents write most of the code these days, but the engineer still owns the intent behind it.
 
-Spec-driven development means writing down what a piece of the system should do, and why, before you or an agent build it. That description is the spec. It lives in the repo next to the code, and you update it in the same pull request whenever the behaviour changes.
+Spec-driven development means writing down what part of a system should do, and why, before a developer or an agent builds it. That description is the spec. It sits in the repo beside the code, and the pull request that changes behaviour also updates the spec.
 
-An agent only knows what it can read. If the reasons behind the code aren't written down anywhere, it fills the gaps with guesses, and some of those guesses get merged. A spec gives the agent something to build to and gives the reviewer something to check the pull request against. When someone picks up the code months later, they can find out why it works the way it does.
+An agent knows what it can read and nothing more. Where the reasons behind the code are missing, the agent fills the gaps with guesses, and some of those guesses reach production. A spec gives the agent a target to build to and gives reviewers a standard to check each pull request against. The result is less rework, and code the next developer can understand months later without asking the original author.
 
 This resource describes a light way to record that intent so people and agents can find it. It includes a scaffold you can copy into your own repo.
 
