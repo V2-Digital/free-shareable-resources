@@ -29,9 +29,9 @@ Use this when a change alters what a spec says, or adds behaviour no spec covers
 
 1. Check `docs/changes/` for an in-flight record of this work. If one exists, continue it. Otherwise copy `docs/changes/_template.md` to `docs/changes/YYYY-MM-DD-<name>.md`, using today's date, and fill it in before writing code.
 2. Update the affected spec in `docs/specs/`, or copy `docs/specs/_template.md` to `docs/specs/<capability>.md` if none exists. Do it in the pull request that changes the behaviour.
-3. If you chose between real options, add a decision record in `docs/decisions/`. If it affects the whole project or changes a principle, add a line to `docs/intent.md` too.
+3. If you chose between real options, add a decision record in `docs/decisions/`. If it affects the whole project or changes a principle, add or update the line in `docs/intent.md` after writing the decision record.
 4. Where the reason behind code isn't obvious, add a `// Why:` comment pointing to the spec or decision record.
-5. In the pull request that finishes the change, fill in Shipped, move its record to `docs/changes/archive/`, and link it from the Related section of each spec it touched. A change can span several pull requests. Its record stays in `docs/changes/` until then.
+5. When every other task in the record is ticked, fill in Shipped, move the record to `docs/changes/archive/`, and link it from the Related section of each spec it touched. A change can span several pull requests. Its record stays in `docs/changes/` until then.
 
 ## Rules
 

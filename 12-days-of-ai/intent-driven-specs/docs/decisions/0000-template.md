@@ -6,7 +6,7 @@
 
 <!--
 Delete this comment once you've copied the file.
-Copy to the next number, e.g. `0001-<short-name>.md`. Once a decision is accepted, don't rewrite it. If it changes, write a new record and mark this one superseded.
+Copy to the next number, e.g. `0001-<short-name>.md`. Once a decision is accepted, don't rewrite it. Set Status to Accepted before the change that relies on it ships. If it changes later, write a new record and mark this one superseded.
 -->
 
 ## Context

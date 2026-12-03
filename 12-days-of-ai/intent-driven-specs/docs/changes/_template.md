@@ -8,7 +8,7 @@
 Delete this comment once you've copied the file.
 - Copy to `docs/changes/YYYY-MM-DD-<name>.md` using today's date, before you write code.
 - It merges with the first pull request of the change and stays in `docs/changes/` while the work is in flight, even across several pull requests.
-- In the pull request that finishes the change, fill in Shipped, move the file to `docs/changes/archive/` and link it from each spec it touched. After that, leave it as it is.
+- When every other task below is ticked, fill in Shipped, move the file to `docs/changes/archive/` and link it from the Related section of each spec it touched. After that, leave it as it is.
 - For a small change, keep Why, Trade-offs and Spec updates, and delete the sections that don't apply.
 -->
 
@@ -45,4 +45,4 @@ Delete this comment once you've copied the file.
 - [ ] <Build step>
 - [ ] Update the spec in docs/specs/
 - [ ] Run the lint and tests
-- [ ] Fill in Shipped, move this file to docs/changes/archive/ and link it from each spec it touched
+- [ ] Fill in Shipped, move this file to docs/changes/archive/ and link it from the Related section of each spec it touched

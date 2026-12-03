@@ -62,9 +62,9 @@ Use this when a change alters what a spec says, or adds behaviour no spec covers
 
 1. If `docs/changes/` already has a record for this work, continue it. Otherwise copy `docs/changes/_template.md` to `docs/changes/YYYY-MM-DD-<name>.md` with today's date, and write the intent before any code.
 2. Build the change in `src/`. In the same pull request, update the affected spec in `docs/specs/`, or create `docs/specs/<capability>.md` from the template if none exists.
-3. If you chose between real options, add a decision record in `docs/decisions/`. If it affects the whole project or changes a principle, add a line to `docs/intent.md` too.
+3. If you chose between real options, add a decision record in `docs/decisions/`. If it affects the whole project or changes a principle, add or update the line in `docs/intent.md` after writing the decision record.
 4. Where the reason behind code isn't obvious, add a `// Why:` comment pointing to the spec or decision record.
-5. In the pull request that finishes the change, fill in Shipped, move the record to `docs/changes/archive/`, and link it from each spec it touched. Until then, `docs/changes/` shows what is in flight.
+5. When every other task in the record is ticked, fill in Shipped, move the record to `docs/changes/archive/`, and link it from the Related section of each spec it touched. Until then, `docs/changes/` shows what is in flight.
 
 ## A short example
 
@@ -103,7 +103,7 @@ If you want tooling, [OpenSpec](https://github.com/Fission-AI/OpenSpec) follows 
 
 1. Copy `AGENTS.md`, `CLAUDE.md` and `docs/` into your repo, and delete the example in `docs/changes/archive/`. If you already have a root file, merge the pointers and change steps into it.
 2. Trim your root file to commands, actionable rules and pointers.
-3. Move anything that explains why into `docs/`, starting with `docs/intent.md`.
+3. Move anything that explains why into `docs/`, starting with `docs/intent.md`. Specs start empty. Write a capability's spec the first time a change touches it. Don't backfill.
 4. For your next feature, write the intent first using the four points above, and commit it in the same pull request as the code.
 
 You'll thank yourself in 6 months.
