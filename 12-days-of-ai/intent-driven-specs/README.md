@@ -60,9 +60,9 @@ The root file points. The intent explains why. Specs, change records and decisio
 
 Use this when a change alters what a spec says, or adds behaviour no spec covers yet. Refactors, and bug fixes that bring the code back in line with its spec, skip it. `AGENTS.md` holds the same steps for agents.
 
-1. Copy `docs/changes/_template.md` to `docs/changes/YYYY-MM-DD-<name>.md` with today's date, and write the intent before any code.
+1. If `docs/changes/` already has a record for this work, continue it. Otherwise copy `docs/changes/_template.md` to `docs/changes/YYYY-MM-DD-<name>.md` with today's date, and write the intent before any code.
 2. Build the change in `src/`. In the same pull request, update the affected spec in `docs/specs/`, or create `docs/specs/<capability>.md` from the template if none exists.
-3. If you chose between real options, add a decision record in `docs/decisions/`.
+3. If you chose between real options, add a decision record in `docs/decisions/`. If it affects the whole project or changes a principle, add a line to `docs/intent.md` too.
 4. Where the reason behind code isn't obvious, add a `// Why:` comment pointing to the spec or decision record.
 5. In the pull request that finishes the change, fill in Shipped, move the record to `docs/changes/archive/`, and link it from each spec it touched. Until then, `docs/changes/` shows what is in flight.
 

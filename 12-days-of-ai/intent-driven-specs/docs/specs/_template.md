@@ -1,6 +1,6 @@
 # <Capability name>
 
-The live specification for this capability: how it should behave now. Update it in the same pull request as any change to that behaviour.
+The live specification for this capability (a user-facing area such as `refunds` or `auth`): how it should behave now. Update it in the same pull request as any change to that behaviour.
 
 ## Purpose
 
