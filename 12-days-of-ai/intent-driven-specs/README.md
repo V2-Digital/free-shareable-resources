@@ -6,7 +6,7 @@ Intent is the reason code exists: what it should do, who it serves, and the trad
 
 Without written intent, an agent fills the gaps with guesses, and some of those guesses reach production. With it, the agent has a target to build to and reviewers have a standard to check each pull request against. A developer new to the code can find out why it works the way it does without asking the original author.
 
-This folder includes a scaffold you can copy into your own repo.
+This folder includes a scaffold of the intent-driven concept. Have a look!
 
 ## The problem
 
