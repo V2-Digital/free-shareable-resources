@@ -6,7 +6,7 @@ Start with [[Current state]].
 
 Notes
 - [[Current state]]: where the project is now, milestones, measures against targets, what is coming up
-- [[Engagement and scope]]: objectives, scope, success criteria, exclusions, deliverables, timeline, fee
+- [[Project and scope]]: objectives, scope, success criteria, exclusions, deliverables, timeline, fee
 - [[Decisions and open items]]: dated decision log and the open items list
 - [[People]]: who is who at Tallowood and Halyard
 - [[Fault triage]]: current process, P1 definition, target process, systems, evaluation, privacy, pilot

@@ -2,7 +2,7 @@
 
 Source: [[03_processed/2026-09-22 Statement of work - Project Wayfinder Phase 1|SOW]], [[03_processed/2026-10-07 Wayfinder kickoff and scope|email thread]], [[03_processed/2026-10-21 Contact centre discovery|contact centre discovery]], [[03_processed/2026-10-28 Data and platform session|platform session]], [[03_processed/2026-11-24 Evaluation results review|evaluation review]]
 
-Related: [[Current state]], [[Engagement and scope]], [[Fault triage]].
+Related: [[Current state]], [[Project and scope]], [[Fault triage]].
 
 ## Decisions
 

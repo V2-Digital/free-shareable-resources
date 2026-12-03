@@ -32,7 +32,7 @@ Keep it simple. Do not add folders, databases or tooling beyond this unless aske
 4. Update 02_context:
    - Add new facts to the existing note they belong in. Create a new note only for a genuinely new topic or process.
    - Do not duplicate content across notes. Link between notes with `[[wikilinks]]`.
-   - Keep the standing notes current: Current state, Engagement and scope, Decisions and open items, People and the topic notes (for example Fault triage).
+   - Keep the standing notes current: Current state, Project and scope, Decisions and open items, People and the topic notes (for example Fault triage).
    - Update Current state last, so it reflects everything processed in this run, and change its "as at" date.
    - When new information contradicts an existing note, update the note and mention the change in your summary. Do not silently overwrite. Where two sources disagree, record both and list it in Decisions and open items.
    - Check each "Unconfirmed input" section. If a new source confirms or contradicts an item, move it into the body with a citation (or record the disagreement) and remove the bullet.

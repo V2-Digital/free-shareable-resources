@@ -1,12 +1,12 @@
 # Project knowledge harness
 
-A worked example of a plain-markdown knowledge base that Claude Code keeps up to date for a consulting engagement. You drop raw material in an inbox, the agent converts it, files the original as evidence and updates a small set of curated, cited notes. Everyone then asks questions against those notes rather than against a pile of transcripts.
+A worked example of a plain-markdown knowledge base that Claude Code keeps up to date for a project. You drop raw material in an inbox, the agent converts it, files the original as evidence and updates a small set of curated, cited notes. Everyone then asks questions against those notes rather than against a pile of transcripts.
 
 Everything in this example is fictional. Tallowood Water, Halyard Analytics, Project Wayfinder, every person, number, date and document were invented for the example. Any resemblance to real organisations or people is unintended. Example domains use `.example`.
 
 ## Why
 
-Engagements generate a lot of loosely structured material: meeting captions, AI meeting summaries, email threads, statements of work, requirement spreadsheets, chat messages. Asking an agent to search all of it on every question is slow, inconsistent and hard to audit. This harness splits the work in two:
+Projects generate a lot of loosely structured material: meeting captions, AI meeting summaries, email threads, statements of work, requirement spreadsheets, chat messages. Asking an agent to search all of it on every question is slow, inconsistent and hard to audit. This harness splits the work in two:
 
 1. Ingest once. A skill reads each new file, converts it to markdown, extracts what matters into topic notes and cites the source.
 2. Answer from the notes. Questions are answered only from the curated notes, which carry citations back to the evidence. Gaps are reported, not filled with guesses.

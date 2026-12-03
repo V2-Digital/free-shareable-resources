@@ -1,4 +1,4 @@
-# Engagement and scope
+# Project and scope
 
 Source: [[03_processed/2026-09-22 Statement of work - Project Wayfinder Phase 1|SOW]], [[03_processed/2026-10-07 Wayfinder kickoff and scope|email thread]]
 

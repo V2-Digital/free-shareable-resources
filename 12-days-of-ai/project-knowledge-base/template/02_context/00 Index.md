@@ -6,7 +6,7 @@ Start with [[Current state]] once it exists.
 
 Notes
 - Current state: where the project is now, milestones, measures against targets, what is coming up
-- Engagement and scope: objectives, scope, success criteria, exclusions, deliverables, timeline
+- Project and scope: objectives, scope, success criteria, exclusions, deliverables, timeline
 - Decisions and open items: dated decision log and the open items list
 - People: who is who on each side
 - One topic note per workstream or process

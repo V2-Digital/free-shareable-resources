@@ -4,7 +4,7 @@ Working note by Marcus Oduya, started 30 October 2026, updated 25 November 2026.
 
 Purpose: check the SOW, written before discovery, against what we have learned since, and flag where a change request or a conversation is needed.
 
-Sources: [[03_processed/2026-09-22 Statement of work - Project Wayfinder Phase 1|SOW]]. Context notes: [[Engagement and scope]], [[Decisions and open items]].
+Sources: [[03_processed/2026-09-22 Statement of work - Project Wayfinder Phase 1|SOW]]. Context notes: [[Project and scope]], [[Decisions and open items]].
 
 | Topic | SOW says | What we have learned | Status | Suggested action |
 |---|---|---|---|---|
