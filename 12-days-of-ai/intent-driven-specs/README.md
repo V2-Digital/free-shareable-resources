@@ -2,7 +2,9 @@
 
 Agents write most of the code these days, but the engineer still owns the intent behind it.
 
-Code shows what was built. It doesn't show what was meant. An agent working from code alone will guess at intent, and every guess pulls the design a little further off course. Write the intent down first and let the spec drive development. Agents build to it, reviewers check against it, and anyone who opens the code later can trace it back to a reason. This is the difference between a codebase that drifts and one that explains itself.
+Spec-driven development means writing down what a piece of the system should do, and why, before you or an agent build it. That description is the spec. It lives in the repo next to the code, and you update it in the same pull request whenever the behaviour changes.
+
+An agent only knows what it can read. If the reasons behind the code aren't written down anywhere, it fills the gaps with guesses, and some of those guesses get merged. A spec gives the agent something to build to and gives the reviewer something to check the pull request against. When someone picks up the code months later, they can find out why it works the way it does.
 
 This resource describes a light way to record that intent so people and agents can find it. It includes a scaffold you can copy into your own repo.
 
