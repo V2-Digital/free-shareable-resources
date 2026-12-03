@@ -2,11 +2,11 @@
 
 Agents write most of the code these days, but the engineer still owns the intent behind it.
 
-Intent is the reason code exists: what it should do, who it serves, and the trade-offs behind it. Write it down in the repo, update it with every change, and let it drive development. In practice, that's a few markdown files: a spec for how each feature should behave, and a short record of why each change was made. Both change in the same pull request as the code.
+Intent is the reason code exists: what it should do, who it serves, and the trade-offs behind it. Write it down in the repo and let it drive development. In practice, that's a few markdown files: a spec for how each feature should behave, and a short record of why each change was made. Both change in the same pull request as the code.
 
 Without written intent, an agent fills the gaps with guesses, and some of those guesses reach production. With it, the agent has a target to build to and reviewers have a standard to check each pull request against. A developer new to the code can find out why it works the way it does without asking the original author.
 
-This resource describes a light way to record that intent so people and agents can find it. It includes a scaffold you can copy into your own repo.
+This folder includes a scaffold you can copy into your own repo.
 
 ## The problem
 
