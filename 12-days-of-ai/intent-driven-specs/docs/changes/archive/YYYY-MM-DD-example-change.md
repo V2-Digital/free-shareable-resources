@@ -1,10 +1,12 @@
 # <Change title>
 
 - Opened: <date the change was opened, matching the file name>
-- Merged: <date the pull request merged>
+- Shipped: <date and link to the pull request that finished the change>
 - Discussion: <link to the issue, pull request or thread>
 
-A shipped change. It moved here from `docs/changes/` in the pull request that shipped it. Don't edit it after that. It records why the change was made at that moment, so that you, a teammate or an agent reading it in 3 to 6 months can see what you were thinking.
+The shape of a shipped change record, with each section described. Delete this file once you've copied the scaffold into your repo.
+
+A shipped change moves here from `docs/changes/` in the pull request that finishes it. Don't edit it after that. It records why the change was made at that moment, so that you, a teammate or an agent reading it in 3 to 6 months can see what you were thinking.
 
 ## Why
 

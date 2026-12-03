@@ -16,7 +16,7 @@ Git history does not fill the gap either. A commit explains why a line changed a
 2. **Give intent its own place in the repo.** The root file points to it, and the agent reads it when the task needs it.
 3. **Keep two kinds of intent record:**
    - A **live specification** that describes how the system should behave now. It changes with the code.
-   - A **change history** that records why each change was made, when, and what was discussed. A change record sits in `docs/changes/` while the work is in flight and moves to `docs/changes/archive/` in the pull request that ships it. It stays in the repo, so squash merges cannot erase it.
+   - A **change history** that records why each change was made, when, and what was discussed. A change record sits in `docs/changes/` while the work is in flight and moves to `docs/changes/archive/` in the pull request that finishes it. It stays in the repo, so squash merges cannot erase it.
 
 | Record | Answers | Changes over time |
 |---|---|---|
@@ -47,21 +47,24 @@ docs/
   specs/_template.md       live specification, one file per capability
   changes/_template.md     change record, one dated file per change in flight
   changes/archive/         shipped changes, kept as dated history
-    YYYY-MM-DD-example-change.md    what an archived change record looks like
+    YYYY-MM-DD-example-change.md    the shape of a shipped record (delete after copying)
   decisions/0000-template.md   decision record, one per real trade-off
 src/                       your code, with comments pointing back to docs/
 ```
 
 The root file points. The intent explains why. Specs, change records and decision records live in the repo and change with the code.
 
-`AGENTS.md` is the root file most coding agents read. Recent versions of Claude Code read it too, but only when there is no `CLAUDE.md`. The one-line `CLAUDE.md` covers older versions and gives you a place for Claude-only instructions under the import. If your team only uses one agent, keep just the file it reads.
+`AGENTS.md` is the root file most coding agents read. Recent versions of Claude Code read it too, but only when there is no `CLAUDE.md` ([docs](https://code.claude.com/docs/en/memory)). The one-line `CLAUDE.md` covers older versions and gives you a place for Claude-only instructions under the import. If your team only uses one agent, keep just the file it reads.
 
 ## How a change flows
 
-1. Copy `docs/changes/_template.md` to `docs/changes/YYYY-MM-DD-<name>.md` and write the intent before any code.
+This applies when a change alters what a spec says. Refactors and bug fixes skip it. `AGENTS.md` holds the same steps for agents.
+
+1. Copy `docs/changes/_template.md` to `docs/changes/YYYY-MM-DD-<name>.md` with today's date, and write the intent before any code.
 2. Build the change in `src/`. Update the affected spec in `docs/specs/` in the same pull request.
 3. If you chose between real options, add a decision record in `docs/decisions/`.
-4. As the last step before the pull request merges, move the change record to `docs/changes/archive/`. See `YYYY-MM-DD-example-change.md` for what one looks like.
+4. Where the reason behind code isn't obvious, add a `// Why:` comment pointing to the spec or decision record.
+5. In the pull request that finishes the change, fill in Shipped and move the record to `docs/changes/archive/`. Until then, `docs/changes/` shows what is in flight.
 
 ## A short example
 
@@ -97,7 +100,7 @@ If you want tooling, [OpenSpec](https://github.com/Fission-AI/OpenSpec) follows 
 
 ## Getting started
 
-1. Copy `AGENTS.md`, `CLAUDE.md` and `docs/` into your repo. If you already have a root file, merge the pointers and change steps into it.
+1. Copy `AGENTS.md`, `CLAUDE.md` and `docs/` into your repo, and delete the example in `docs/changes/archive/`. If you already have a root file, merge the pointers and change steps into it.
 2. Trim your root file to commands, actionable rules and pointers.
 3. Move anything that explains why into `docs/`, starting with `docs/intent.md`.
 4. For your next feature, write the intent first using the four points above, and commit it in the same pull request as the code.

@@ -14,7 +14,7 @@ This file loads on every task. Keep it short. If a line does not help on most ta
 ## Where things live
 
 - `src/`: the code
-- `docs/`: the intent behind it. Read the relevant files before changing behaviour.
+- `docs/`: the intent behind it. Before changing behaviour, read `docs/intent.md` and the spec for each capability you touch. Specs are named by capability, so search `docs/specs/` for it.
   - `docs/intent.md`: the outcome, the shape the design should grow into, and the principles it must not break
   - `docs/specs/`: how each capability should behave now (the live specification)
   - `docs/changes/`: in-flight changes and the reasoning behind them
@@ -23,13 +23,13 @@ This file loads on every task. Keep it short. If a line does not help on most ta
 
 ## Record intent with every change
 
-When a change alters behaviour:
+Use this when a change alters what a spec says, or adds behaviour no spec covers yet. Refactors, and bug fixes that bring the code back in line with its spec, skip it.
 
 1. Copy `docs/changes/_template.md` to `docs/changes/YYYY-MM-DD-<name>.md`, using today's date, and fill it in before writing code.
 2. Update the affected spec in `docs/specs/` in the same pull request.
 3. If you chose between real options, add a decision record in `docs/decisions/`.
 4. Where the reason behind code isn't obvious, add a `// Why:` comment pointing to the spec or decision record.
-5. As the last step before the pull request merges, move its record to `docs/changes/archive/`.
+5. In the pull request that finishes the change, fill in Shipped and move its record to `docs/changes/archive/`. A change can span several pull requests. Its record stays in `docs/changes/` until then.
 
 ## Rules
 

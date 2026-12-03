@@ -1,12 +1,16 @@
 # <Change title>
 
 - Opened: YYYY-MM-DD
-- Merged: <fill in when you archive it>
+- Shipped: <date and link to the pull request that finished the change>
 - Discussion: <link to the issue, pull request or thread>
 
-Copy this file to `YYYY-MM-DD-<name>.md`, using today's date, before you write code. As the last step before the pull request merges, move it to `archive/`. After that, leave it as it is. It is the history.
-
-For a small change, keep Why, Trade-offs and Spec updates, and delete the sections that don't apply.
+<!--
+Delete this comment once you've copied the file.
+- Copy to `docs/changes/YYYY-MM-DD-<name>.md` using today's date, before you write code.
+- It merges with the first pull request of the change and stays in `docs/changes/` while the work is in flight, even across several pull requests.
+- In the pull request that finishes the change, fill in Shipped and move the file to `archive/`. After that, leave it as it is.
+- For a small change, keep Why, Trade-offs and Spec updates, and delete the sections that don't apply.
+-->
 
 ## Why
 
@@ -41,4 +45,4 @@ For a small change, keep Why, Trade-offs and Spec updates, and delete the sectio
 - [ ] <Build step>
 - [ ] Update the spec in ../specs/
 - [ ] Run the lint and tests
-- [ ] Fill in Merged and move this file to archive/
+- [ ] Fill in Shipped and move this file to archive/

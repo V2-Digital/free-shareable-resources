@@ -4,7 +4,10 @@
 - Status: Proposed | Accepted | Superseded by NNNN
 - Discussion: <link to the issue, pull request or thread>
 
-Copy this file to the next number, e.g. `0001-<short-name>.md`. Once a decision is accepted, don't rewrite it. If it changes, write a new record and mark this one superseded.
+<!--
+Delete this comment once you've copied the file.
+Copy to the next number, e.g. `0001-<short-name>.md`. Once a decision is accepted, don't rewrite it. If it changes, write a new record and mark this one superseded.
+-->
 
 ## Context
 

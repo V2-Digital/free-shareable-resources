@@ -18,4 +18,6 @@ Enforce these with lint rules or tests where you can. If one needs to change, wr
 
 ## Trade-offs we accepted
 
-- <Trade-off, what it cost, what it bought. Link the decision record: [0001](decisions/0001-example.md).>
+One line per project-wide trade-off, linking the decision record that holds the detail. Trade-offs for a single change stay in its change record.
+
+- <Trade-off in one line, linking its decision record in decisions/>
