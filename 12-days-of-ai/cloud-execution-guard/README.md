@@ -1,25 +1,40 @@
-# Claude Code Cloud Execution Guard
+# Cloud Execution Guard
 
-A Claude Code hook that checks each shell command before the agent runs it and stops cloud changes you did not approve.
+A Claude Code hook that checks each shell command before your agent runs it. It finds the cloud tools in the command and works out whether the command reads or changes something. For a change, it checks which account, project or cluster it is aimed at. Reads go ahead, changes to non-production ask for your approval, and changes aimed at production are blocked.
 
-It checks `aws`, `gcloud`, `az`, `kubectl`, `helm`, `terraform` and `tofu`.
+Use it when your agent works with your own cloud credentials, so the risk of the agent changing production by mistake is greatly reduced. It is a safety net for accidental actions, not a security boundary. Best practice is still to give agents identities of their own, with access strictly limited to what they need, preferably read-only.
 
-| Rule | Commands |
-|------|----------|
-| Passed Through | Read-only commands, such as `aws s3 ls`, `gcloud compute instances list`, `az vm list` or `kubectl get pods`. Your Claude Code permission settings decide. |
-| Needs Approval | Reads that can print a secret, such as `aws secretsmanager get-secret-value --secret-id db`, `gcloud secrets versions access latest --secret db`, `az keyvault secret show --vault-name kv --name db` or `kubectl get secret db`. Changes to a named non-production target, such as `aws ec2 stop-instances --instance-ids i-123 --profile staging`, `gcloud compute instances delete vm-1 --project app-test`, `terraform -chdir=envs/staging apply` or `kubectl delete pod web-1 --context staging`. |
-| Denied | Changes aimed at production, such as `aws s3 rm s3://app-logs/x --profile prod`, `az vm delete -g rg -n vm-1 --subscription sub-prod` or `kubectl delete pod web-1 --context prod-melb`. |
-| Denied | Changes that do not have a target, such as `aws ec2 terminate-instances --instance-ids i-123`, `terraform apply` or `kubectl delete pod web-1`. |
+## What It Does
 
-The hook reads the command text. It never runs the command and makes no network call. It adds about 30 milliseconds to each shell command, almost all of it Python starting up.
+For each shell command it:
+
+1. Finds `aws`, `gcloud`, `az`, `kubectl` (or `kubecolor`), `helm`, `terraform` or `tofu`, including behind wrappers such as `sudo`, `timeout` or `op run --`.
+2. Works out whether the command only reads, reads a secret, or changes something.
+3. Finds the target of a change from a flag such as `--context` or a variable such as `AWS_PROFILE`.
+4. For a change, checks every word on the command line and the working folder for production names such as prod or live.
+
+When a command can be read two ways, it takes the stricter reading. It reads only the command text, the environment variables and the working folder. It does not execute the command or make any network calls.
+
+## Decisions
+
+| Decision | When | Example |
+|---|---|---|
+| Passed Through | A read. It is passed through to your Claude Code permission settings and handled by the rules defined there. | `aws s3 ls` |
+| Needs Approval | A read that can print a secret | `gcloud secrets versions access latest --secret db` |
+| Needs Approval | A change to a named non-production target | `az vm delete -g rg -n vm-1 --subscription sub-staging` |
+| Denied | A change aimed at production | `kubectl delete pod web-1 --context prod-melb` |
+| Denied | A change that does not have a target, so it could hit production | `terraform apply` |
+
+A denial tells the agent not to retry and to ask you. Every reason starts with "Cloud execution guard:".
+
+Help, version and dry-run commands are passed through without checks, and so are aws commands sent to a local emulator such as LocalStack on `localhost` or `localhost.localstack.cloud`.
 
 ## Requirements
 
 - Claude Code
 - Python 3.11 or later, standard library only
-- macOS or Linux. Windows is untested.
 
-## Install
+## Installation
 
 1. Copy `cloud_execution_guard.py` to `~/.claude/hooks/cloud_execution_guard.py`.
 2. Add this to `~/.claude/settings.json`. If the file already has a `hooks` section, add the `PreToolUse` item to it.
@@ -39,9 +54,9 @@ The hook reads the command text. It never runs the command and makes no network 
    }
    ```
 
-3. Start a new Claude Code session. Claude Code loads hooks when a session starts.
+3. Start a new Claude Code session, so you know the hook is loaded.
 
-## Check it works
+## Check It Works
 
 Run each step one at a time.
 
@@ -82,34 +97,40 @@ Run each step one at a time.
 
 4. Check the hook inside Claude Code. Start a new session and ask the agent to run `kubectl delete pod guard-test-not-real`.
 
-   Claude Code should show the denial. If the command runs, the hook did not load. Run `/hooks` in Claude Code to see whether it is listed. If it is not, check that `~/.claude/hooks/cloud_execution_guard.py` exists and that `~/.claude/settings.json` is valid JSON with the `PreToolUse` entry from step 2 of Install, then start a new session.
+   Claude Code should show the denial. If the command runs, the hook did not load. Run `/hooks` in Claude Code to see whether it is listed. If it is not, check that `~/.claude/hooks/cloud_execution_guard.py` exists and that `~/.claude/settings.json` is valid JSON with the `PreToolUse` entry from step 2 of Installation, then start a new session.
 
-## Name the target
+## How It Finds the Target
 
-A change asks for your approval only when it has a non-production target. Name the target with the tool's flag or environment variable.
+A change needs a target. Name it with the tool's flag or environment variable. For every tool except terraform, any named target without a production name counts as non-production, including names such as `default` and Azure subscription IDs.
 
 | Tool | Flag | Environment variable |
 |------|------|----------------------|
 | aws | `--profile` | `AWS_PROFILE` |
 | gcloud | `--project` | `CLOUDSDK_CORE_PROJECT` |
-| az | `--subscription` | `AZURE_SUBSCRIPTION_ID` |
+| az | `--subscription` | none |
 | kubectl | `--context` | none |
-| helm | `--kube-context` | none |
-| terraform, tofu | `-chdir`, `-var-file` | `TF_WORKSPACE` |
+| helm | `--kube-context` | none (the hook does not read `HELM_KUBECONTEXT`) |
+| terraform, tofu | A folder or `-var-file` named for a non-production environment | `TF_WORKSPACE` |
 
-The hook uses the environment variables that were set when Claude Code started, and any `NAME=value` prefix on the command. Variables set later in the session, for example by an `export` command the agent runs, are not used.
+A change counts as production when a word on the line has a production name as a separate part. Parts are split at anything that is not a letter and at CamelCase.
 
-A change counts as production when any word in the command contains prod, prd, production, live, preprod, pre-prod or dr, with no letter directly before or after. So `au_prod`, `prod2` and `envs/prod` are production, and `product-dev` and `olive` are not. This includes file paths, so `kubectl apply -f k8s/live/app.yaml --context dev` is denied. Edit `PRODUCTION` in the script to match your naming.
+- Production names are prod, prd, production, live, preprod, pre-prod and dr.
+- These count: `prod2`, `acme-prod`, `AcmeProd`, `app-prd` and `app-dr-sydney`.
+- These do not: `acmeprod`, `prodsyd`, `product`, `acme-non-prod`, `AcmeNonProd` and `2dr5k`.
 
-## Limits
+The check covers paths, labels, host names and the text of heredocs, so `kubectl apply -f k8s/live/app.yaml --context dev` is denied. Edit `PRODUCTION` in the script to match your naming.
 
-The hook stops accidental changes. An agent that deliberately works around the hook, for example by putting the command in a script file, can still make the change.
+A terraform folder or var file counts as a target only when its name marks it as non-production. Names such as dev, test, staging, uat and sandbox count. The target comes from names only. The hook does not read the state backend or the workspace that terraform has selected. Edit `NON_PRODUCTION` in the script to add your own.
 
-- Production is detected by name only. A profile called `dev` that points at a production account is treated as non-production.
-- The hook does not check cloud commands inside a script file, an alias, a shell function or a command run on another machine through `ssh`.
-- It checks the shell tool only. Cloud changes made through other tools, such as a cloud provider's MCP (Model Context Protocol) server, are not checked.
-- Other cloud tools, such as `pulumi`, `eksctl` or the AWS CDK, are not checked.
-- If the hook input cannot be read, the command runs unchecked and the hook exits with an error. This keeps a broken hook from blocking every shell command.
+## Limitations
+
+This hook covers common scenarios and may not handle every possible edge case. Please test it with your own set of frequently used commands before adoption.
+
+- A command can re-point a non-production name at production, such as `kubectl config set-context dev --cluster=prod-cluster`. Later commands that use that name are treated as non-production.
+- It checks one shell command at a time, through the shell tool only. It does not check a script file, a task runner such as `make deploy`, a command run by another program, Claude Code's PowerShell tool or a cloud provider's MCP (Model Context Protocol) server.
+- The approval prompt names only the target from the flag or variable. Other words, such as `kubectl --cluster`, can also decide where a command runs. Read the full command before you approve.
+- In a `claude -p` run, nobody can answer an approval prompt, so a command that needs approval is denied. With `claude --bare`, the hook does not run.
+- If the hook fails to start or to read its input, the command runs unchecked. This stops a broken hook from blocking every command.
 
 For real protection, give agents their own identities with read-only access to cloud accounts.
 
@@ -124,3 +145,7 @@ python3 -m unittest discover -s 12-days-of-ai/cloud-execution-guard/tests
 ## License
 
 MIT. See [LICENSE](../../LICENSE).
+
+## Further Reading
+
+- [Claude Code hooks documentation](https://code.claude.com/docs/en/hooks)
