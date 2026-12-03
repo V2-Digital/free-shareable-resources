@@ -22,7 +22,7 @@ A shipped change moves here from `docs/changes/` in the pull request that finish
 
 ## Principles it touches
 
-- <Which principles from ../../intent.md applied, and how the change respected them.>
+- <Which principles from docs/intent.md applied, and how the change respected them.>
 
 ## Trade-offs
 
@@ -30,7 +30,7 @@ A shipped change moves here from `docs/changes/` in the pull request that finish
 
 ## Spec updates
 
-- <Which files in ../../specs/ changed, and how.>
+- <Which files in docs/specs/ changed, and how.>
 
 ## Out of scope
 

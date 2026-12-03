@@ -21,7 +21,7 @@ Git history does not fill the gap either. A commit explains why a line changed a
 | Record | Answers | Changes over time |
 |---|---|---|
 | Commit message | Why did this line change? | No, fixed once written |
-| Change record | Why did we make this change, and when? | No, kept as history |
+| Change record | Why did we make this change, and when? | Only while in flight, then frozen in the archive |
 | Live specification | Why does this code exist, and how should it behave? | Yes, updated with every change |
 
 ## What to include when you frame intent
@@ -58,13 +58,13 @@ The root file points. The intent explains why. Specs, change records and decisio
 
 ## How a change flows
 
-This applies when a change alters what a spec says. Refactors and bug fixes skip it. `AGENTS.md` holds the same steps for agents.
+Use this when a change alters what a spec says, or adds behaviour no spec covers yet. Refactors, and bug fixes that bring the code back in line with its spec, skip it. `AGENTS.md` holds the same steps for agents.
 
 1. Copy `docs/changes/_template.md` to `docs/changes/YYYY-MM-DD-<name>.md` with today's date, and write the intent before any code.
-2. Build the change in `src/`. Update the affected spec in `docs/specs/` in the same pull request.
+2. Build the change in `src/`. In the same pull request, update the affected spec in `docs/specs/`, or create `docs/specs/<capability>.md` from the template if none exists.
 3. If you chose between real options, add a decision record in `docs/decisions/`.
 4. Where the reason behind code isn't obvious, add a `// Why:` comment pointing to the spec or decision record.
-5. In the pull request that finishes the change, fill in Shipped and move the record to `docs/changes/archive/`. Until then, `docs/changes/` shows what is in flight.
+5. In the pull request that finishes the change, fill in Shipped, move the record to `docs/changes/archive/`, and link it from each spec it touched. Until then, `docs/changes/` shows what is in flight.
 
 ## A short example
 
@@ -81,12 +81,13 @@ Merchants raise support tickets to refund part of an order.
 ## Trade-offs
 - We work out the refundable amount by summing ledger entries instead of
   storing a running total. Reads are slower. We keep one source of truth.
+  See docs/decisions/0002-derive-refundable-from-ledger.md.
 ```
 
 The same pull request updates `docs/specs/refunds.md` with the new behaviour. The code can then point back to its intent in a comment:
 
 ```ts
-// Why: docs/specs/refunds.md, docs/decisions/0002-append-only-ledger.md
+// Why: docs/specs/refunds.md, docs/decisions/0002-derive-refundable-from-ledger.md
 export function refund(paymentId: string, amount: Money) { ... }
 ```
 

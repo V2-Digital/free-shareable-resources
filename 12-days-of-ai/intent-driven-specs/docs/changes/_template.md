@@ -8,7 +8,7 @@
 Delete this comment once you've copied the file.
 - Copy to `docs/changes/YYYY-MM-DD-<name>.md` using today's date, before you write code.
 - It merges with the first pull request of the change and stays in `docs/changes/` while the work is in flight, even across several pull requests.
-- In the pull request that finishes the change, fill in Shipped and move the file to `archive/`. After that, leave it as it is.
+- In the pull request that finishes the change, fill in Shipped, move the file to `docs/changes/archive/` and link it from each spec it touched. After that, leave it as it is.
 - For a small change, keep Why, Trade-offs and Spec updates, and delete the sections that don't apply.
 -->
 
@@ -22,11 +22,11 @@ Delete this comment once you've copied the file.
 
 ## How it fits the target shape
 
-<Which parts of the system change, and which stay untouched. See ../intent.md.>
+<Which parts of the system change, and which stay untouched. See docs/intent.md.>
 
 ## Principles it touches
 
-- <Which principles from ../intent.md apply, and how the change respects them.>
+- <Which principles from docs/intent.md apply, and how the change respects them.>
 
 ## Trade-offs
 
@@ -34,7 +34,7 @@ Delete this comment once you've copied the file.
 
 ## Spec updates
 
-- <Which files in ../specs/ change, and what is added, changed or removed.>
+- <Which files in docs/specs/ change, and what is added, changed or removed.>
 
 ## Out of scope
 
@@ -43,6 +43,6 @@ Delete this comment once you've copied the file.
 ## Tasks
 
 - [ ] <Build step>
-- [ ] Update the spec in ../specs/
+- [ ] Update the spec in docs/specs/
 - [ ] Run the lint and tests
-- [ ] Fill in Shipped and move this file to archive/
+- [ ] Fill in Shipped, move this file to docs/changes/archive/ and link it from each spec it touched
