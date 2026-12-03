@@ -17,5 +17,5 @@ The live specification for this capability: how it should behave now. Update it 
 
 ## Related
 
-- Changes: <links to change records in ../changes/>
+- Changes: <links to shipped change records in ../changes/archive/>
 - Decisions: <links to decision records in ../decisions/>

@@ -1,9 +1,10 @@
 # <Change title>
 
-- Date: <date the change merged, matching the file name>
+- Opened: <date the change was opened, matching the file name>
+- Merged: <date the pull request merged>
 - Discussion: <link to the issue, pull request or thread>
 
-A shipped change. It moved here from `docs/changes/` when its pull request merged. Don't edit it after that. It is the record of why the change was made at that moment.
+A shipped change. It moved here from `docs/changes/` in the pull request that shipped it. Don't edit it after that. It records why the change was made at that moment, so that you, a teammate or an agent reading it in 3 to 6 months can see what you were thinking.
 
 ## Why
 

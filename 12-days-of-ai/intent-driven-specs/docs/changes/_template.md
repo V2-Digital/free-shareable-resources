@@ -1,9 +1,12 @@
 # <Change title>
 
-- Date: YYYY-MM-DD
+- Opened: YYYY-MM-DD
+- Merged: <fill in when you archive it>
 - Discussion: <link to the issue, pull request or thread>
 
-Copy this file to `YYYY-MM-DD-<name>.md` before you start. When the change merges, move the file to `archive/` and leave it as it is. It is the history.
+Copy this file to `YYYY-MM-DD-<name>.md`, using today's date, before you write code. As the last step before the pull request merges, move it to `archive/`. After that, leave it as it is. It is the history.
+
+For a small change, keep Why, Trade-offs and Spec updates, and delete the sections that don't apply.
 
 ## Why
 
@@ -38,3 +41,4 @@ Copy this file to `YYYY-MM-DD-<name>.md` before you start. When the change merge
 - [ ] <Build step>
 - [ ] Update the spec in ../specs/
 - [ ] Run the lint and tests
+- [ ] Fill in Merged and move this file to archive/

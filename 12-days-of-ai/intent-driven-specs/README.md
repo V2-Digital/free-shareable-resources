@@ -16,7 +16,7 @@ Git history does not fill the gap either. A commit explains why a line changed a
 2. **Give intent its own place in the repo.** The root file points to it, and the agent reads it when the task needs it.
 3. **Keep two kinds of intent record:**
    - A **live specification** that describes how the system should behave now. It changes with the code.
-   - A **change history** that records why each change was made, when, and what was discussed. A change record sits in `docs/changes/` while the work is in flight and moves to `docs/changes/archive/` when it merges. It stays in the repo, so squash merges cannot erase it.
+   - A **change history** that records why each change was made, when, and what was discussed. A change record sits in `docs/changes/` while the work is in flight and moves to `docs/changes/archive/` in the pull request that ships it. It stays in the repo, so squash merges cannot erase it.
 
 | Record | Answers | Changes over time |
 |---|---|---|
@@ -54,14 +54,14 @@ src/                       your code, with comments pointing back to docs/
 
 The root file points. The intent explains why. Specs, change records and decision records live in the repo and change with the code.
 
-`AGENTS.md` is the root file most coding agents read. Claude Code reads `CLAUDE.md`, so that file imports `AGENTS.md` and you keep one copy. If your team only uses one agent, keep just the file it reads.
+`AGENTS.md` is the root file most coding agents read. Recent versions of Claude Code read it too, but only when there is no `CLAUDE.md`. The one-line `CLAUDE.md` covers older versions and gives you a place for Claude-only instructions under the import. If your team only uses one agent, keep just the file it reads.
 
 ## How a change flows
 
 1. Copy `docs/changes/_template.md` to `docs/changes/YYYY-MM-DD-<name>.md` and write the intent before any code.
 2. Build the change in `src/`. Update the affected spec in `docs/specs/` in the same pull request.
 3. If you chose between real options, add a decision record in `docs/decisions/`.
-4. When the pull request merges, move the change record to `docs/changes/archive/`. See `YYYY-MM-DD-example-change.md` for what one looks like.
+4. As the last step before the pull request merges, move the change record to `docs/changes/archive/`. See `YYYY-MM-DD-example-change.md` for what one looks like.
 
 ## A short example
 
@@ -97,9 +97,9 @@ If you want tooling, [OpenSpec](https://github.com/Fission-AI/OpenSpec) follows 
 
 ## Getting started
 
-1. Trim your root file to commands, actionable rules and pointers.
-2. Move anything that explains why into your intent folders.
-3. Copy `AGENTS.md`, `CLAUDE.md` and `docs/` into your repo and fill in `docs/intent.md`.
+1. Copy `AGENTS.md`, `CLAUDE.md` and `docs/` into your repo. If you already have a root file, merge the pointers and change steps into it.
+2. Trim your root file to commands, actionable rules and pointers.
+3. Move anything that explains why into `docs/`, starting with `docs/intent.md`.
 4. For your next feature, write the intent first using the four points above, and commit it in the same pull request as the code.
 
 You'll thank yourself in 6 months.
