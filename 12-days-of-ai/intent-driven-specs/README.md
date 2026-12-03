@@ -2,6 +2,8 @@
 
 Agents write most of the code these days, but the engineer still owns the intent behind it.
 
+**Why do this?** Write down what the system should do, and why, before you build it, and let that spec drive the work. Agents build to the spec instead of guessing from the code. Reviewers can check a pull request against what was intended. Six months later, you or the next agent can see why the code is the way it is, without digging through Slack threads or squashed commits.
+
 This resource describes a light way to record that intent so people and agents can find it. It includes a scaffold you can copy into your own repo.
 
 ## The problem
