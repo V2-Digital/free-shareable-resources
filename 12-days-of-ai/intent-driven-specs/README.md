@@ -97,7 +97,17 @@ From any line, a reader (or an agent) can get to the reason behind it.
 
 Plain versioned markdown is enough, which is what this scaffold uses. Any framework works if it gives you a live specification and a change history in the repo.
 
-If you want tooling, [OpenSpec](https://github.com/Fission-AI/OpenSpec) follows the same model: `openspec/specs/` is the live specification, `openspec/changes/` holds each change with its reasoning, and archiving a change merges its updates into the specs and keeps the change as dated history.
+The `docs/` layout here is loosely based on [OpenSpec](https://github.com/Fission-AI/OpenSpec), which follows the same model: `openspec/specs/` is the live specification, `openspec/changes/` holds each change with its reasoning, and archiving a change merges its updates into the specs and keeps the change as dated history. If you want tooling, start there. If you move between the two, the pieces line up like this:
+
+| This scaffold | OpenSpec |
+|---|---|
+| `docs/intent.md` | `context:` in `openspec/config.yaml` |
+| `docs/specs/<capability>.md` | `openspec/specs/<capability>/spec.md` |
+| `docs/changes/YYYY-MM-DD-<name>.md` | `openspec/changes/<name>/` (proposal, tasks, design, spec deltas) |
+| `docs/changes/archive/` | `openspec/changes/archive/` |
+| `docs/decisions/` | No separate folder. Trade-offs go in the change's `design.md` |
+
+The main difference is that this scaffold is plain markdown with manual steps. OpenSpec adds a CLI that scaffolds changes, validates spec deltas and merges them into the specs when you archive.
 
 ## Getting started
 
