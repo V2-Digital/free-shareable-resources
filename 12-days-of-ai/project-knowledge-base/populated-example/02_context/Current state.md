@@ -4,7 +4,7 @@ As at 30 November 2026, week 7 of 12 (delivery weeks started 19 October 2026). U
 
 Source: [[03_processed/2026-09-22 Statement of work - Project Wayfinder Phase 1|SOW]], [[03_processed/2026-10-21 Contact centre discovery|contact centre discovery]], [[03_processed/2026-10-28 Data and platform session|platform session]], [[03_processed/2026-11-24 Evaluation results review|evaluation review]]
 
-Related: [[Engagement and scope]], [[Decisions and open items]], [[Fault triage]].
+Related: [[Project and scope]], [[Decisions and open items]], [[Fault triage]].
 
 ## Summary
 

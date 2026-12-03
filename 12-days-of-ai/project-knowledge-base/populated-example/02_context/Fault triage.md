@@ -4,7 +4,7 @@ Suggest a fault type, a priority and a draft Maximo work order for each new faul
 
 Source: [[03_processed/2026-09-22 Statement of work - Project Wayfinder Phase 1|SOW]], [[03_processed/2026-10-21 Contact centre discovery|contact centre discovery]], [[03_processed/2026-10-28 Data and platform session|platform session]], [[03_processed/2026-11-24 Evaluation results review|evaluation review]]
 
-Related: [[Engagement and scope]], [[Decisions and open items]].
+Related: [[Project and scope]], [[Decisions and open items]].
 
 ## Current process
 

@@ -17,7 +17,7 @@ Speaker labels in captions and names in AI summaries are not always reliable. Ro
 ## Halyard Analytics
 
 From ([[03_processed/2026-09-22 Statement of work - Project Wayfinder Phase 1#Team|SOW, Team]]):
-- Grace Whitfield: Engagement Director, 10%.
+- Grace Whitfield: Project Director, 10%.
 - Marcus Oduya: Delivery Lead, 50%. Runs the sessions and holds most actions.
 - Arjun Mehta: Lead AI Engineer, 100%. Builds the triage service.
 - Bec Lindqvist: Data Engineer, 100%. Lands Salesforce and Maximo data. Spelt "Bek" in an AI summary.

@@ -66,7 +66,7 @@ Twelve delivery weeks starting 19 October 2026. There is no delivery during Tall
 
 | Name | Role | Allocation |
 |---|---|---|
-| Grace Whitfield | Engagement Director | 10% |
+| Grace Whitfield | Project Director | 10% |
 | Marcus Oduya | Delivery Lead | 50% |
 | Arjun Mehta | Lead AI Engineer | 100% |
 | Bec Lindqvist | Data Engineer | 100% |
