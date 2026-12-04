@@ -1,5 +1,7 @@
 # Intent-driven specs
 
+Reduce AI context overhead and accelerate engineering delivery with intent-driven agent instructions.
+
 Agents write most of the code these days, but the engineer still owns the intent behind it.
 
 Intent is the reason code exists: what it should do, who it serves, and the trade-offs behind it. Write it down in the repo and let it drive development. In practice, that's a few markdown files: a spec for how each feature should behave, and a short record of why each change was made. Both change in the same pull request as the code.
