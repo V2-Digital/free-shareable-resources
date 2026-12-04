@@ -1,6 +1,6 @@
 # Intent-driven specs
 
-Reduce AI context overhead and accelerate engineering delivery with intent-driven agent instructions.
+Keep agent instructions lean and the reasons behind your code in the repo with intent-driven specs.
 
 Agents write most of the code these days, but the engineer still owns the intent behind it.
 
