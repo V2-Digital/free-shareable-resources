@@ -2,6 +2,10 @@
 
 Free code resources from V2 AI, an AI-native enterprise consultancy. Each resource provides insights into some of the best practices V2 AI are implementing within enterprise AI.
 
+## Resources
+
+- [12 Days of AI](12-days-of-ai): practical tips, skills and templates for working with AI coding agents.
+
 ## How to Use This Repository
 
 - **Fork it** to adapt the resources to your organisation's standards.
