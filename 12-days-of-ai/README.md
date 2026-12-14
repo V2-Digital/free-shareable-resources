@@ -15,3 +15,4 @@ Practical tips, skills and templates for working with AI coding agents, shared a
 | [Project Knowledge Base](project-knowledge-base) | Template and example | A markdown knowledge base that Claude Code keeps current from an inbox of raw material. |
 | [Proportionate Complexity](proportionate-complexity-tip) | Instructions | Keeps agent changes small and focused, without needless defensive code. |
 | [Status Line](status-line-tip) | Shell script | Shows model, cost, elapsed time and remaining context in the Claude Code status line. |
+| [Verify UI](verify-ui-skill) | Claude Code skill | Checks UI changes in a real browser, fixes what it finds and reports PASS, PARTIAL or FAIL with saved screenshots. |
